@@ -17,13 +17,39 @@
 
 **Готовые конфигурации маршрутизации для [Happ](https://happ.su), [INCY](https://incy.cc) и [Mihomo](https://github.com/MetaCubeX/mihomo) (Clash Meta, Clash Mi и др.)**
 
-> Быстрый и универсальный роутинг: без дыр и утечки вашего сервера, "хирургическая" фильтрация, все нужное — разблокировано, а ненужное — заблокировано
+> В Mihomo маршрут игр выбирается в группе «Игры». Сервисы из списка проверки IP подключаются напрямую и видят внешний IP пользователя или его оператора.
 
 **Таргет:** 🇷🇺 Россия + 🇧🇾 Беларусь
 
 </div>
 
 ---
+
+## Игры и проверка IP
+
+В профилях DEFAULT, WHITELIST и JSONSUB для Happ и INCY в `DirectSites` входят
+`epicgames`, `steam`, `blizzard`, `escapefromtarkov`, `riot`, `faceit`, `origin` и `ip-checkers`.
+Обновите и профиль, и базу GeoSite. Для прямого доступа к `abrahamjuliot.github.io`
+нужна сборка GeoSite с исключением для GitHub Pages. В DEFAULT остаётся приоритет
+блокировок, затем прокси и прямых маршрутов. Если подписка передаёт готовый JSON Xray,
+укажите эти же восемь категорий в правилах самой подписки выше общих правил прокси.
+
+В обоих шаблонах Mihomo откройте группу **Игры** и выберите маршрут.
+
+- **🔓 Без VPN (игры)** подключает игры напрямую. Это начальный выбор.
+- **🛡️ Через GROXSYNC** следует за выбором в основной группе GROXSYNC.
+  Для подключения через VPN выберите там сервер или автовыбор.
+  Если в основной группе выбрано «Без VPN», игры также подключатся напрямую.
+
+Выбор сохраняется. В переключатель входят семь игровых категорий, включая FACEIT,
+[игровые процессы](MIHOMO/custom-rules/games.yaml), CDN Epic, EA, FirstLook и Pragma.
+Правила игр применяются до общих ограничений IPv6 и UDP/443. Блокировки рекламы
+и телеметрии остаются выше. Проверки IP из `ip-checkers` идут напрямую при обоих
+положениях переключателя. Правило процесса может затронуть и другие приложения,
+например использующие `javaw.exe`.
+
+Соединение с неизвестным игровым IP без имени домена и распознанного процесса
+обрабатывается общими правилами. Сервисы проверки IP вне списка могут увидеть адрес VPN.
 
 ## 📱 Установка для Happ
 
@@ -34,10 +60,10 @@
 <tr><td colspan="3"><b>DEFAULT</b> — полный профиль: RU/BY direct, YouTube/Telegram/GitHub через прокси, реклама блокируется</td></tr>
 <tr><td>🔗 DEFAULT.DEEPLINK</td><td><a href="https://raw.githubusercontent.com/groxsync/groxsync-routing/refs/heads/main/HAPP/DEFAULT.DEEPLINK">Просмотр</a></td><td>Диплинк-ссылка в текстовом формате</td></tr>
 <tr><td>📊 DEFAULT.JSON</td><td><a href="https://raw.githubusercontent.com/groxsync/groxsync-routing/refs/heads/main/HAPP/DEFAULT.JSON">Просмотр</a></td><td>JSON-конфиг роутинга</td></tr>
-<tr><td colspan="3"><b>WHITELIST</b> — direct только для сервисов и IP из белых списков РФ; всё остальное через прокси</td></tr>
+<tr><td colspan="3"><b>WHITELIST</b> — напрямую идут белые списки РФ, игры и проверки IP</td></tr>
 <tr><td>🔗 WHITELIST.DEEPLINK</td><td><a href="https://raw.githubusercontent.com/groxsync/groxsync-routing/refs/heads/main/HAPP/WHITELIST.DEEPLINK">Просмотр</a></td><td>Диплинк-ссылка в текстовом формате</td></tr>
 <tr><td>📊 WHITELIST.JSON</td><td><a href="https://raw.githubusercontent.com/groxsync/groxsync-routing/refs/heads/main/HAPP/WHITELIST.JSON">Просмотр</a></td><td>JSON-конфиг роутинга</td></tr>
-<tr><td colspan="3"><b>JSONSUB</b> — минимальный профиль: только DNS + кастомные geoip/geosite, без встроенных правил</td></tr>
+<tr><td colspan="3"><b>JSONSUB</b> — DNS, базы GeoIP и GeoSite, прямой маршрут для игр и проверок IP</td></tr>
 <tr><td>🔗 JSONSUB.DEEPLINK</td><td><a href="https://raw.githubusercontent.com/groxsync/groxsync-routing/refs/heads/main/HAPP/JSONSUB.DEEPLINK">Просмотр</a></td><td>Диплинк-ссылка в текстовом формате</td></tr>
 <tr><td>📊 JSONSUB.JSON</td><td><a href="https://raw.githubusercontent.com/groxsync/groxsync-routing/refs/heads/main/HAPP/JSONSUB.JSON">Просмотр</a></td><td>JSON-конфиг роутинга</td></tr>
 </tbody>
@@ -52,10 +78,10 @@
 <tr><td colspan="3"><b>DEFAULT</b> — полный профиль: RU/BY direct, YouTube/Telegram/GitHub через прокси, реклама блокируется</td></tr>
 <tr><td>🔗 DEFAULT.DEEPLINK</td><td><a href="https://raw.githubusercontent.com/groxsync/groxsync-routing/refs/heads/main/INCY/DEFAULT.DEEPLINK">Просмотр</a></td><td>Диплинк-ссылка в текстовом формате</td></tr>
 <tr><td>📊 DEFAULT.JSON</td><td><a href="https://raw.githubusercontent.com/groxsync/groxsync-routing/refs/heads/main/INCY/DEFAULT.JSON">Просмотр</a></td><td>JSON-конфиг роутинга</td></tr>
-<tr><td colspan="3"><b>WHITELIST</b> — direct только для сервисов и IP из белых списков РФ; всё остальное через прокси</td></tr>
+<tr><td colspan="3"><b>WHITELIST</b> — напрямую идут белые списки РФ, игры и проверки IP</td></tr>
 <tr><td>🔗 WHITELIST.DEEPLINK</td><td><a href="https://raw.githubusercontent.com/groxsync/groxsync-routing/refs/heads/main/INCY/WHITELIST.DEEPLINK">Просмотр</a></td><td>Диплинк-ссылка в текстовом формате</td></tr>
 <tr><td>📊 WHITELIST.JSON</td><td><a href="https://raw.githubusercontent.com/groxsync/groxsync-routing/refs/heads/main/INCY/WHITELIST.JSON">Просмотр</a></td><td>JSON-конфиг роутинга</td></tr>
-<tr><td colspan="3"><b>JSONSUB</b> — минимальный профиль: только DNS + кастомные geoip/geosite, без встроенных правил</td></tr>
+<tr><td colspan="3"><b>JSONSUB</b> — DNS, базы GeoIP и GeoSite, прямой маршрут для игр и проверок IP</td></tr>
 <tr><td>🔗 JSONSUB.DEEPLINK</td><td><a href="https://raw.githubusercontent.com/groxsync/groxsync-routing/refs/heads/main/INCY/JSONSUB.DEEPLINK">Просмотр</a></td><td>Диплинк-ссылка в текстовом формате</td></tr>
 <tr><td>📊 JSONSUB.JSON</td><td><a href="https://raw.githubusercontent.com/groxsync/groxsync-routing/refs/heads/main/INCY/JSONSUB.JSON">Просмотр</a></td><td>JSON-конфиг роутинга</td></tr>
 </tbody>
@@ -63,17 +89,35 @@
 
 ## 💻 Установка для Mihomo (Clash Meta)
 
-Готовые YAML-шаблоны в папке `MIHOMO/`:
+- Для Remnawave используйте [template_remnawave.yaml](MIHOMO/template_remnawave.yaml).
+  Панель заполняет список узлов и группы. Сохраните метки `# LEAVE THIS LINE!`.
+  В автовыбор входят Эстония, Польша, Германия, Нидерланды и Финляндия.
+  Если фильтр не нашёл ни одного подходящего имени, автовыбор отклоняет соединение.
+  Проверьте имена в подписке или выберите сервер вручную.
+- Для ручного подключения скопируйте [default.yaml](MIHOMO/default.yaml) в клиент
+  и замените `<ВВЕДИТЕ URL ПОДПИСКИ>` в `proxy-providers.prov.url` на ссылку
+  с узлами в формате Mihomo. Ручной вариант допускает произвольные названия узлов
+  и исключает из автовыбора имена с `Youtube` и `Россия #`.
 
-<table width="100%">
-<thead><tr><th align="left">Файл</th><th align="left">Описание</th></tr></thead>
-<tbody>
-<tr><td><code>default.yaml</code></td><td>DEFAULT конфиг для добавления в приложение вручную и 40+ rule-провайдерами</td></tr>
-<tr><td><code>template_remnawave.yaml</code></td><td>DEFAULT конфиг для интеграции с панелью Remnawave</td></tr>
-</tbody>
-</table>
+В обоих вариантах проверка доступности запускается с интервалом 60 секунд,
+таймаут составляет 3 секунды. В меню GROXSYNC можно выбрать автовыбор, конкретный
+сервер или прямое подключение. YouTube следует за текущим выбором. Discord
+использует собственную группу, в том числе для голосовых соединений.
 
-Подставьте URL вашей подписки и используйте с любым Mihomo-совместимым клиентом (Clash Mi, Clash Verge и др.).
+Отдельный профиль WHITELIST есть только у Xray. В обычном режиме Mihomo
+`whitelist.mrs` и `category-ru.mrs` дополняют друг друга и отправляют российские
+сервисы, включая Госуслуги и ФНС, напрямую. Вместе с шаблоном обновите GeoSite
+для получения новых российских доменов. Изменённые пути к четырём файлам кэша
+позволяют загрузить списки заново без ручного удаления старых файлов.
+
+DNS-запросы для `.ru` и `.рф` (`.xn--p1ai`) идут к Яндексу напрямую. Для узлов
+подписки выделены прямые DNS-серверы. Для остальных запросов основной список
+содержит Google и Cloudflare через выбранную группу GROXSYNC. Два сервиса
+проверки подключения и `discord.media` получают реальные адреса вместо Fake-IP.
+
+При ручной правке меняйте общие настройки сети, списки и правила в обоих файлах.
+Тесты сравнивают эти разделы и проверяют приоритет маршрутов. Сохранённый
+в панели шаблон обновляется отдельно.
 
 ---
 
@@ -117,7 +161,7 @@
 </tbody>
 </table>
 
-### 🟢 DIRECT (напрямую)
+### 🟢 DIRECT по умолчанию
 
 <table width="100%">
 <thead><tr><th align="left">Что</th><th align="left">Зачем</th></tr></thead>
@@ -126,8 +170,8 @@
 <tr><td>✅ <b>"Казенные" сервисы РФ и CDN</b></td><td>VK, OK, Mail.Ru, Яндекс, CDNVideo (включая зарубежные активы)</td></tr>
 <tr><td>✅ <b>Обновления и пуши</b></td><td>Apple, Microsoft — корректная работа устройства + экономия трафика</td></tr>
 <tr><td>✅ <b>Все банки РФ</b></td><td>Вытащены с сайта ЦБ РФ + собрано саморезолвингом, включая зарубежные домены</td></tr>
-<tr><td>✅ <b>Игровые платформы</b></td><td>Steam, Epic Games, Riot Games, Escape from Tarkov — экономия трафика + проблемы через прокси</td></tr>
-<tr><td>✅ <b>Faceit</b></td><td>Фикс для РФ игроков, увеличиваем количество доступных локаций серверов</td></tr>
+<tr><td>✅ <b>Игровые платформы</b></td><td>Steam, Epic Games, Blizzard, Riot Games, Escape from Tarkov, Origin. В Mihomo маршрут выбирается в группе «Игры».</td></tr>
+<tr><td>✅ <b>Faceit</b></td><td>В Mihomo следует выбору группы «Игры»</td></tr>
 <tr><td>✅ <b>Twitch</b></td><td>Экономия трафика сервера</td></tr>
 <tr><td>✅ <b>Pinterest</b></td><td>Блокировка рекламы на сервисе</td></tr>
 </tbody>
@@ -149,12 +193,12 @@
 
 ---
 
-## 🇷🇺 DNS
+## 🇷🇺 DNS в профилях Xray
 
 <table width="100%">
 <thead><tr><th align="center">Назначение</th><th align="left">Сервер</th><th align="left">Зачем</th></tr></thead>
 <tbody>
-<tr><td align="center">🏠 Domestic (direct)</td><td><a href="https://dns.yandex.ru/">Яндекс DNS</a> <code>77.88.8.8</code></td><td>Для работы ВЕЗДЕ в РФ — без вариантов в реалиях БС, шатдаунов и ТСПУ. Низкий пинг в РФ</td></tr>
+<tr><td align="center">🏠 Domestic (direct)</td><td><a href="https://dns.yandex.ru/">Яндекс DNS</a> <code>77.88.8.8</code></td><td>Разрешение имён для прямых соединений</td></tr>
 <tr><td align="center">🌍 Remote (proxy)</td><td><a href="https://developers.google.com/speed/public-dns/">Google Public DNS</a> <code>8.8.8.8</code></td><td>Резолвинг-DNS для проксируемого трафика</td></tr>
 </tbody>
 </table>
@@ -188,7 +232,10 @@ GitHub Actions:
 - Проверяет теги апстрим-репозиториев
 - Обновляет URL и таймстемпы в JSON-конфигах
 - Генерирует base64-диплинки для Happ и INCY
+- Проверяет маршруты и соответствие диплинков профилям до публикации
 - Коммитит изменения автоматически
+
+Для локальной проверки из корня репозитория выполните `py -3.10 -B -m unittest discover -s tests -v`.
 
 ## 🔗 Связанные проекты
 

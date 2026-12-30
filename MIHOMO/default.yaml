@@ -1,31 +1,3 @@
-# ВНИМАНИЕ! ЭТО БЕТА
-# НЕ ДЛЯ REMNAWAVE, А ДЛЯ РУЧНОЙ ВСТАВКИ!
-proxy-providers:
-  prov:
-    type: http
-    url: <ВВЕДИТЕ URL ПОДПИСКИ> # в формате mihomo
-    path: ./provider/proxies.yaml
-    interval: 86400
-# Если нет ссылки - удалите блок выше, расскоментируйте блок ниже и заполните
-# можете воспользоваться конвертером https://dikozimpact.github.io/clash-convertor/
-#proxies:
-#- name: <PROXYNAME> (EXAMPLE)
-#  type: vless
-#  server: <server address>
-#  port: 443
-#  ip-version: ipv4
-#  uuid: <uuid>
-#  network: tcp
-#  tls: true
-#  udp: true
-#  flow: xtls-rprx-vision
-#  servername: <servername>
-#  reality-opts:
-#    public-key: <public key>
-#    short-id: <shot id>
-#    support-x25519mlkem768: true
-#  client-fingerprint: chrome
-#- name: <Another name>
 mixed-port: 7890
 mode: rule
 log-level: silent
@@ -39,25 +11,25 @@ tun:
   auto-route: true
   auto-detect-interface: true
   dns-hijack:
-  - any:53
+    - any:53
   strict-route: true
   route-exclude-address:
-  - 224.0.0.0/3
-  - 10.0.0.0/8
-  - 127.0.0.0/8
-  - 100.64.0.0/10
-  - 172.16.0.0/12
-  - 169.254.0.0/16
-  - 192.168.0.0/16
-  - 192.0.0.0/24
-  - 192.0.2.0/24
-  - 192.88.99.0/24
-  - 198.51.100.0/24
-  - 203.0.113.0/24
-  - fc00::/7
-  - ff00::/8
-  - fe80::/10
-  - ::/127
+    - 224.0.0.0/3
+    - 10.0.0.0/8
+    - 127.0.0.0/8
+    - 100.64.0.0/10
+    - 172.16.0.0/12
+    - 169.254.0.0/16
+    - 192.168.0.0/16
+    - 192.0.0.0/24
+    - 192.0.2.0/24
+    - 192.88.99.0/24
+    - 198.51.100.0/24
+    - 203.0.113.0/24
+    - fc00::/7
+    - ff00::/8
+    - fe80::/10
+    - ::/127
 dns:
   enable: true
   ipv6: false
@@ -65,17 +37,53 @@ dns:
   fake-ip-range: 198.18.0.1/16
   fake-ip-filter:
     - rule-set:private-domains
+    - "*.lan"
+    - "*.local"
+    - "*.localhost"
+    - "*.internal"
+    - "*.test"
+    - "localhost.*"
+    - "time.*.com"
+    - "time.*.gov"
+    - "ntp.*.com"
+    - "+.pool.ntp.org"
+    - "+.msftconnecttest.com"
+    - "+.msftncsi.com"
+    - "stun.*.*"
+    - "stun.*.*.*"
+    - "stun.*.*.*.*"
+    - "+.stun.playstation.net"
+    - "*.n.n.srv.nintendo.net"
+    - "xbox.*.microsoft.com"
+    - "+.xboxlive.com"
+    - "+.logon.battle.net"
+    - "+.battlenet.com.cn"
+    - "+.wordpress.org"
+    - "+.w.org"
+    - "+.wp.com"
+    - "connectivitycheck.gstatic.com"
+    - "captive.apple.com"
+    - "+.discord.media"
+  respect-rules: true
   default-nameserver:
-  - https://77.88.8.8/dns-query
-  - https://8.8.8.8/dns-query
+    - https://77.88.8.8/dns-query
+    - https://8.8.8.8/dns-query
+  # Адреса серверов должны разрешаться до первого подключения к VPN.
   proxy-server-nameserver:
-  - https://77.88.8.8/dns-query
-  - https://8.8.8.8/dns-query
+    - https://77.88.8.8/dns-query#DIRECT
+    - https://8.8.8.8/dns-query#DIRECT
   direct-nameserver:
-  - https://77.88.8.8/dns-query
-  - https://8.8.8.8/dns-query
+    - https://77.88.8.8/dns-query#DIRECT
+    - https://8.8.8.8/dns-query#DIRECT
+  direct-nameserver-follow-policy: true
+  nameserver-policy:
+    "+.ru":
+      - https://77.88.8.8/dns-query#DIRECT
+    "+.xn--p1ai": # .рф
+      - https://77.88.8.8/dns-query#DIRECT
   nameserver:
-  - https://8.8.8.8/dns-query#PROXY
+    - https://8.8.8.8/dns-query#GROXSYNC
+    - https://1.1.1.1/dns-query#GROXSYNC
 sniffer:
   enable: true
   override-destination: false
@@ -83,88 +91,137 @@ sniffer:
   sniff:
     HTTP:
       ports:
-      - 80
-      - 8080-8880
+        - 80
+        - 8080-8880
     TLS:
       ports:
-      - 443
-      - 8443
-  skip-dst-address:
-  - 224.0.0.0/3
-  - 10.0.0.0/8
-  - 127.0.0.0/8
-  - 100.64.0.0/10
-  - 172.16.0.0/12
-  - 198.18.0.0/15
-  - 169.254.0.0/16
-  - 192.168.0.0/16
-  - 192.0.0.0/24
-  - 192.0.2.0/24
-  - 192.88.99.0/24
-  - 198.51.100.0/24
-  - 203.0.113.0/24
-  - fc00::/7
-  - ff00::/8
-  - fe80::/10
-  - ::/127
+        - 443
+        - 8443
+    QUIC:
+      ports: [443, 8443]
+  skip-dst-address: # исключить из сниффера приватные и зарезервированные IP-адреса
+    - 224.0.0.0/3
+    - 10.0.0.0/8
+    - 127.0.0.0/8
+    - 100.64.0.0/10
+    - 172.16.0.0/12
+    - 198.18.0.0/15
+    - 169.254.0.0/16
+    - 192.168.0.0/16
+    - 192.0.0.0/24
+    - 192.0.2.0/24
+    - 192.88.99.0/24
+    - 198.51.100.0/24
+    - 203.0.113.0/24
+    - fc00::/7
+    - ff00::/8
+    - fe80::/10
+    - ::/127
 find-process-mode: strict
 profile:
   store-selected: true
   store-fake-ip: true
+
+proxies: []
+
 proxy-groups:
-- name: 🛡️ VPN
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hijacking.png
-  type: select
-  proxies:
-  - ⚡️ Авто
-  include-all: true
-  url: https://www.gstatic.com/generate_204
-- name: 📺 Youtube
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
-  type: select
-  include-all: true
-  proxies:
-    - 🛡️ VPN
-- name: 💬 Discord.exe
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Discord.png
-  type: select
-  include-all: true
-  proxies:
-  - 🛡️ VPN
-- name: 🎮 Игры
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png
-  type: select
-  include-all: true
-  proxies:
-  - 🔓 Без VPN
-  - 🛡️ VPN
-- name: ⚡️ Авто
-  type: url-test
-  tolerance: 150
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  include-all: true
-  hidden: true
-- name: PROXY
-  type: select
-  hidden: true
-  proxies:
-  - 🛡️ VPN
-- name: 🔓 Без VPN
-  type: select
-  hidden: true
-  proxies:
-  - DIRECT
-- name: ⛔ Блок
-  type: select
-  hidden: true
-  proxies:
-  - REJECT
-- name: ⏭️ Пропуск
-  type: select
-  hidden: true
-  proxies:
-  - PASS
+  - name: "GROXSYNC"
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png
+    type: select
+    exclude-filter: "(?i)youtube|Россия #"
+    proxies:
+      - "⚡ Автовыбор"
+    use:
+      - prov
+      - groxsync-direct-tail
+
+  - name: "⚡ Автовыбор"
+    type: url-test
+    url: "https://www.gstatic.com/generate_204"
+    interval: 60
+    timeout: 3000
+    tolerance: 50
+    hidden: true
+    expected-status: 204
+    empty-fallback: REJECT
+    use:
+      - prov
+    exclude-filter: "(?i)youtube|Россия #"
+
+  - name: "📍 Текущая локация"
+    type: select
+    hidden: true
+    proxies:
+      - GROXSYNC
+
+  - name: Discord
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Discord.png
+    type: select
+    exclude-filter: "(?i)youtube"
+    use:
+      - prov
+
+  - name: PROXY
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Discord.png
+    type: url-test
+    url: "https://www.gstatic.com/generate_204"
+    interval: 60
+    timeout: 3000
+    tolerance: 100
+    expected-status: 204
+    empty-fallback: REJECT
+    hidden: true
+    exclude-filter: "(?i)youtube"
+    use:
+      - prov
+
+  - name: Игры
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png
+    type: select
+    proxies:
+      - 🔓 Без VPN (игры)
+      - 🛡️ Через GROXSYNC
+
+  - name: 🛡️ Через GROXSYNC
+    type: select
+    hidden: true
+    proxies:
+      - GROXSYNC
+
+  - name: 🔓 Без VPN (игры)
+    type: select
+    hidden: true
+    proxies:
+      - DIRECT
+
+  - name: YouTube
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 60
+    timeout: 3000
+    expected-status: 204
+    proxies:
+      - 📍 Текущая локация
+
+proxy-providers:
+  prov:
+    type: http
+    url: <ВВЕДИТЕ URL ПОДПИСКИ> # Подписка в формате Mihomo
+    path: ./provider/proxies.yaml
+    interval: 86400
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 60
+      timeout: 3000
+      expected-status: 204
+  groxsync-direct-tail:
+    type: inline
+    payload:
+      - name: 🔓 Без VPN
+        type: direct
+
 rule-providers:
   private-domains:
     type: http
@@ -172,15 +229,23 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/private.mrs
     path: ./ruleset/geosite-private.mrs
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
     interval: 2592000
   category-ru:
     type: http
     behavior: domain
     format: mrs
     url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/category-ru.mrs
-    path: ./ruleset/category-ru.mrs
-    proxy: ⚡️ Авто
+    path: ./ruleset/category-ru-direct.mrs
+    proxy: GROXSYNC
+    interval: 86400
+  category-geoblock-ru:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/category-geoblock-ru.mrs
+    path: ./ruleset/category-geoblock-ru.mrs
+    proxy: GROXSYNC
     interval: 86400
   whitelist:
     type: http
@@ -188,7 +253,7 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/whitelist.mrs
     path: ./ruleset/whitelist.mrs
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
     interval: 86400
   microsoft:
     type: http
@@ -196,7 +261,7 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/microsoft.mrs
     path: ./ruleset/microsoft.mrs
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
     interval: 86400
   apple:
     type: http
@@ -204,7 +269,7 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/apple.mrs
     path: ./ruleset/apple.mrs
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
     interval: 86400
   google-play:
     type: http
@@ -212,7 +277,7 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/google-play.mrs
     path: ./ruleset/google-play.mrs
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
     interval: 86400
   epicgames:
     type: http
@@ -220,7 +285,7 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/epicgames.mrs
     path: ./ruleset/epicgames.mrs
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
     interval: 86400
   origin:
     type: http
@@ -228,7 +293,7 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/origin.mrs
     path: ./ruleset/origin.mrs
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
     interval: 86400
   riot:
     type: http
@@ -236,7 +301,7 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/riot.mrs
     path: ./ruleset/riot.mrs
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
     interval: 86400
   escapefromtarkov:
     type: http
@@ -244,7 +309,7 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/escapefromtarkov.mrs
     path: ./ruleset/escapefromtarkov.mrs
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
     interval: 86400
   steam:
     type: http
@@ -252,7 +317,7 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/steam.mrs
     path: ./ruleset/steam.mrs
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
     interval: 86400
   twitch:
     type: http
@@ -260,7 +325,7 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/twitch.mrs
     path: ./ruleset/twitch.mrs
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
     interval: 86400
   pinterest:
     type: http
@@ -268,7 +333,7 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/pinterest.mrs
     path: ./ruleset/pinterest.mrs
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
     interval: 86400
   faceit:
     type: http
@@ -276,23 +341,23 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/faceit.mrs
     path: ./ruleset/faceit.mrs
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
     interval: 86400
   private-ips:
     type: http
     behavior: ipcidr
     format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geoip/release/mihomo/private.mrs
+    url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geoip/release/mihomo/private.mrs
     path: ./ruleset/geoip-private.mrs
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
     interval: 2592000
   direct-ips:
     type: http
     behavior: ipcidr
     format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geoip/release/mihomo/direct.mrs
+    url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geoip/release/mihomo/direct.mrs
     path: ./ruleset/direct-ips.mrs
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
     interval: 86400
   github:
     type: http
@@ -300,7 +365,7 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/github.mrs
     path: ./ruleset/github.mrs
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
     interval: 86400
   twitch-ads:
     type: http
@@ -308,7 +373,7 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/twitch-ads.mrs
     path: ./ruleset/twitch-ads.mrs
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
     interval: 86400
   youtube:
     type: http
@@ -316,7 +381,7 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/youtube.mrs
     path: ./ruleset/youtube.mrs
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
     interval: 86400
   telegram:
     type: http
@@ -324,7 +389,7 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/telegram.mrs
     path: ./ruleset/telegram.mrs
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
     interval: 86400
   win-spy:
     type: http
@@ -332,7 +397,7 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/win-spy.mrs
     path: ./ruleset/win-spy.mrs
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
     interval: 86400
   torrent-domains:
     type: http
@@ -340,7 +405,7 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/torrent.mrs
     path: ./ruleset/torrent-domains.mrs
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
     interval: 86400
   category-ads:
     type: http
@@ -348,7 +413,15 @@ rule-providers:
     format: mrs
     url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/category-ads.mrs
     path: ./ruleset/category-ads.mrs
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
+    interval: 86400
+  ip-checkers:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/ip-checkers.mrs
+    path: ./ruleset/ip-checkers.mrs
+    proxy: GROXSYNC
     interval: 86400
   torrent-clients:
     type: http
@@ -356,44 +429,121 @@ rule-providers:
     format: yaml
     url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/other/torrent-clients.yaml
     path: ./ruleset/torrent-clients.yaml
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
     interval: 86400
   games:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/roscomvpn/custom-category/release/mihomo/games.yaml
-    path: ./ruleset/games.yaml
-    proxy: ⚡️ Авто
+    url: https://raw.githubusercontent.com/groxsync/groxsync-routing/main/MIHOMO/custom-rules/games.yaml
+    path: ./ruleset/games-processes.yaml
+    proxy: GROXSYNC
+    interval: 86400
+  blizzard:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/groxsync/groxsync-geosite/release/mihomo/blizzard.mrs
+    path: ./ruleset/blizzard.mrs
+    proxy: GROXSYNC
     interval: 86400
   ru-apps:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/roscomvpn/custom-category/release/mihomo/ru-apps.yaml
+    url: https://raw.githubusercontent.com/groxsync/groxsync-routing/main/MIHOMO/custom-rules/ru-apps.yaml
     path: ./ruleset/ru-apps.yaml
-    proxy: ⚡️ Авто
+    proxy: GROXSYNC
     interval: 86400
+  cloudflare-ips:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cloudflare.mrs
+    path: ./rule-sets/cloudflare-ips.mrs
+    interval: 86400
+    proxy: GROXSYNC
+  discord_voiceips:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/other/discord-voice-ip-list.mrs
+    path: ./rule-sets/discord_voiceips.mrs
+    interval: 86400
+    proxy: GROXSYNC
+  discord_vc:
+    type: inline
+    payload:
+      - AND,((IP-CIDR,138.128.136.0/21),(NETWORK,udp),(DST-PORT,50000-50100))
+      - AND,((IP-CIDR,162.158.0.0/15),(NETWORK,udp),(DST-PORT,50000-50100))
+      - AND,((IP-CIDR,172.64.0.0/13),(NETWORK,udp),(DST-PORT,50000-50100))
+      - AND,((IP-CIDR,34.0.0.0/15),(NETWORK,udp),(DST-PORT,50000-50100))
+      - AND,((IP-CIDR,34.2.0.0/15),(NETWORK,udp),(DST-PORT,50000-50100))
+      - AND,((IP-CIDR,35.192.0.0/12),(NETWORK,udp),(DST-PORT,50000-50100))
+      - AND,((IP-CIDR,35.208.0.0/12),(NETWORK,udp),(DST-PORT,50000-50100))
+      - AND,((IP-CIDR,5.200.14.128/25),(NETWORK,udp),(DST-PORT,50000-50100))
+      - AND,((IP-CIDR,66.22.192.0/18),(NETWORK,udp),(DST-PORT,50000-50100))
+    behavior: classical
+  discord_domains:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/discord.mrs
+    path: ./rule-sets/discord_domains.mrs
+    interval: 86400
+    proxy: GROXSYNC
 
 rules:
   - RULE-SET,private-ips,DIRECT,no-resolve
+  - RULE-SET,category-ads,REJECT-DROP
+  - RULE-SET,win-spy,REJECT-DROP
+
+  # Сервисы проверки IP идут напрямую при любом выборе в группе «Игры».
+  - RULE-SET,ip-checkers,DIRECT
+
+  # Группа «Игры» выбирает маршрут до общих ограничений IPv6 и UDP/443.
+  - RULE-SET,epicgames,Игры
+  - RULE-SET,blizzard,Игры
+  - RULE-SET,origin,Игры
+  - DOMAIN-SUFFIX,ea.com,Игры
+  - RULE-SET,riot,Игры
+  - RULE-SET,escapefromtarkov,Игры
+  - RULE-SET,steam,Игры
+  - RULE-SET,faceit,Игры
+  # Формат MRS для доменов не включает регулярные выражения Epic Games.
+  - DOMAIN-REGEX,^cdn\d-epicgames-\d+\.file\.myqcloud\.com$,Игры
+  - DOMAIN-REGEX,^epicgames-download\d-\d+\.file\.myqcloud\.com$,Игры
+  - DOMAIN-REGEX,^epicgames-download\d\.akamaized\.net$,Игры
+  - DOMAIN-SUFFIX,pragmaengine.com,Игры
+  - DOMAIN-SUFFIX,firstlook.gg,Игры
+  - RULE-SET,games,Игры
+  - PROCESS-NAME-REGEX,(?i)cnc3,Игры
+
+  # Ограничения для остального трафика.
   - IP-CIDR,::/0,REJECT-DROP,no-resolve
   - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT-DROP
   - RULE-SET,private-domains,DIRECT
-  - RULE-SET,category-ads,REJECT-DROP
-  - RULE-SET,win-spy,REJECT-DROP
   - RULE-SET,torrent-domains,DIRECT
-  - RULE-SET,google-play,PROXY
-  - RULE-SET,twitch-ads,PROXY
-  - RULE-SET,youtube,📺 Youtube
-  - RULE-SET,telegram,PROXY
-  - RULE-SET,github,PROXY
-  - RULE-SET,epicgames,🎮 Игры
-  - RULE-SET,origin,🎮 Игры
-  - RULE-SET,riot,🎮 Игры
-  - RULE-SET,escapefromtarkov,🎮 Игры
-  - RULE-SET,steam,🎮 Игры
-  - RULE-SET,faceit,🎮 Игры
+
+  # Специальные группы должны сработать до category-geoblock-ru.
+  - RULE-SET,youtube,YouTube
+  - RULE-SET,discord_domains,Discord
+  - PROCESS-NAME-REGEX,(?i).*discord.*,Discord
+  - PROCESS-NAME-REGEX,(?i).*vesktop.*,Discord
+  - AND,((NETWORK,udp),(DST-PORT,19200-19500),(RULE-SET,cloudflare-ips)),Discord
+  - AND,((NETWORK,udp),(DST-PORT,50000-50100),(RULE-SET,cloudflare-ips)),Discord
+  - AND,((NETWORK,udp),(DST-PORT,50000-50100),(RULE-SET,discord_voiceips)),Discord
+  - RULE-SET,discord_vc,Discord
+  - RULE-SET,telegram,GROXSYNC
+  - PROCESS-NAME-REGEX,(?i)telegram,GROXSYNC
+  - PROCESS-NAME-REGEX,(?i)ayugram,GROXSYNC
+
+  - RULE-SET,twitch-ads,GROXSYNC
+  - RULE-SET,github,GROXSYNC
+  - RULE-SET,google-play,GROXSYNC
+  - RULE-SET,category-geoblock-ru,GROXSYNC
+
+  # Российские сервисы и остальные прямые маршруты.
   - RULE-SET,twitch,DIRECT
   - RULE-SET,microsoft,DIRECT
   - RULE-SET,apple,DIRECT
@@ -401,9 +551,8 @@ rules:
   - RULE-SET,category-ru,DIRECT
   - RULE-SET,whitelist,DIRECT
   - RULE-SET,torrent-clients,DIRECT
-  - PROCESS-NAME-REGEX,discord,💬 Discord.exe
-  - PROCESS-NAME-REGEX,vesktop,💬 Discord.exe
-  - RULE-SET,games,🎮 Игры
   - RULE-SET,ru-apps,DIRECT
+  - DOMAIN-SUFFIX,hcaptcha.com,DIRECT
+  - DOMAIN-SUFFIX,avito.st,DIRECT
   - RULE-SET,direct-ips,DIRECT
-  - MATCH,PROXY
+  - MATCH,GROXSYNC

@@ -7,35 +7,30 @@ import time as _time
 from distutils.version import LooseVersion
 
 
-# ─── RoscomVPN Routing Resolver ─────────────────────────────────────────────────
-# Fetches .DEEPLINK content from GitHub with 10-min TTL cache, 30s negative
-# cache on failure, and thread-safe locking. No blocking HEAD on every request.
-#
-# Override via env vars:
-#   ROSCOMVPN_ROUTING_SOURCE  = default | jsonsub | whitelist | custom
-#   ROSCOMVPN_ROUTING_CUSTOM  = <your happ:// URL>
-# ─────────────────────────────────────────────────────────────────────────────────
+# Профили GROXSYNC для Happ. Кэш действует 10 минут, после сбоя повторяем запрос через 30 секунд.
+# GROXSYNC_ROUTING_SOURCE выбирает default, jsonsub, whitelist или custom.
+# Для custom задайте ссылку в GROXSYNC_ROUTING_CUSTOM.
 
-_ROSCOMVPN_URLS = {
-    "default": "https://raw.githubusercontent.com/hydraponique/roscomvpn-routing/main/HAPP/DEFAULT.DEEPLINK",
-    "jsonsub": "https://raw.githubusercontent.com/hydraponique/roscomvpn-routing/main/HAPP/JSONSUB.DEEPLINK",
-    "whitelist": "https://raw.githubusercontent.com/hydraponique/roscomvpn-routing/main/HAPP/WHITELIST.DEEPLINK",
+_GROXSYNC_URLS = {
+    "default": "https://raw.githubusercontent.com/groxsync/groxsync-routing/main/HAPP/DEFAULT.DEEPLINK",
+    "jsonsub": "https://raw.githubusercontent.com/groxsync/groxsync-routing/main/HAPP/JSONSUB.DEEPLINK",
+    "whitelist": "https://raw.githubusercontent.com/groxsync/groxsync-routing/main/HAPP/WHITELIST.DEEPLINK",
 }
 
 
-class _RoscomVPNResolver:
+class _GroxSyncResolver:
     def __init__(self, default_source: str):
         self._lock = threading.Lock()
         self._value = ""
         self._fetched_at = 0.0
         self._last_fail = 0.0
-        self._source = os.environ.get("ROSCOMVPN_ROUTING_SOURCE", default_source).strip().lower()
-        self._custom = os.environ.get("ROSCOMVPN_ROUTING_CUSTOM", "").strip()
+        self._source = os.environ.get("GROXSYNC_ROUTING_SOURCE", default_source).strip().lower()
+        self._custom = os.environ.get("GROXSYNC_ROUTING_CUSTOM", "").strip()
 
     def get(self) -> str:
         if self._source == "custom":
             return self._custom
-        url = _ROSCOMVPN_URLS.get(self._source)
+        url = _GROXSYNC_URLS.get(self._source)
         if not url:
             return self._custom
         now = _time.monotonic()
@@ -58,7 +53,7 @@ class _RoscomVPNResolver:
         return self._value
 
 
-roscomvpn_resolver = _RoscomVPNResolver("default")
+groxsync_resolver = _GroxSyncResolver("default")
 from fastapi import APIRouter, Depends, Header, Path, Request, Response
 from fastapi.responses import HTMLResponse
 
@@ -136,8 +131,8 @@ def user_subscription(
         )
     }
 
-    # RoscomVPN: cached routing deeplink (no blocking HEAD per request)
-    _routing = roscomvpn_resolver.get()
+    # Берём ссылку на профиль из кэша.
+    _routing = groxsync_resolver.get()
     if _routing:
         response_headers["routing"] = _routing
         response_headers["routing-enable"] = "true"
@@ -247,8 +242,8 @@ def user_subscription_with_client_type(
         )
     }
 
-    # RoscomVPN: cached routing deeplink (no blocking HEAD per request)
-    _routing = roscomvpn_resolver.get()
+    # Берём ссылку на профиль из кэша.
+    _routing = groxsync_resolver.get()
     if _routing:
         response_headers["routing"] = _routing
         response_headers["routing-enable"] = "true"

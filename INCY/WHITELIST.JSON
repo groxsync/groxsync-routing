@@ -12,7 +12,7 @@
   "DomesticDNSIP": "77.88.8.8",
   "Geoipurl": "https://storage.grox-sync.com/routing/data/geoip.dat",
   "Geositeurl": "https://storage.grox-sync.com/routing/data/geosite.dat",
-  "LastUpdated": "1798649850",
+  "LastUpdated": "1798650695",
   "DnsHosts": {
     "lkfl2.nalog.ru": "213.24.64.175",
     "lknpd.nalog.ru": "213.24.64.181"
@@ -20,7 +20,15 @@
   "RouteOrder": "block-proxy-direct",
   "DirectSites": [
     "geosite:private",
-    "geosite:whitelist"
+    "geosite:whitelist",
+    "geosite:epicgames",
+    "geosite:steam",
+    "geosite:blizzard",
+    "geosite:escapefromtarkov",
+    "geosite:riot",
+    "geosite:faceit",
+    "geosite:origin",
+    "geosite:ip-checkers"
   ],
   "DirectIp": [
     "geoip:private",

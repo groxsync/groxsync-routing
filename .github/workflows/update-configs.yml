@@ -187,6 +187,9 @@ jobs:
           printf 'incy://routing/onadd/%s\n' "$whitelist_b64" > INCY/WHITELIST.DEEPLINK
           printf 'incy://routing/onadd/%s\n' "$jsonsub_b64" > INCY/JSONSUB.DEEPLINK
 
+      - name: Проверка маршрутов и диплинков
+        run: python3 -B -m unittest discover -s tests -v
+
       - name: Commit and push changes
         shell: bash
         run: |
